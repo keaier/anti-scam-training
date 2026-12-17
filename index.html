@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>别急着转账：大学生反诈情景训练站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b56b3'/%3E%3Cpath d='M32 12l18 8v12c0 11.5-7.6 20.5-18 24-10.4-3.5-18-12.5-18-24V20l18-8z' fill='%23ffffff'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%231b56b3' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+:root {
+  --bg-outer: #e9eef5;
+  --bg-surface: #f6f8fb;
+  --bg-card: #ffffff;
+  --text-primary: #162033;
+  --text-secondary: #4a576d;
+  --text-muted: #6c7a91;
+  --border-subtle: #dce3ee;
+  --border-strong: #c2cedf;
+
+  --brand: #1b56b3;
+  --brand-hover: #144491;
+  --brand-soft: #eaf2ff;
+
+  --success: #146c43;
+  --success-soft: #e8f7ef;
+  --success-border: #a7dfc1;
+
+  --warn: #9a5504;
+  --warn-soft: #fff6e5;
+  --warn-border: #f2cf8b;
+
+  --danger: #b42318;
+  --danger-soft: #fef0ef;
+  --danger-border: #f5b8b3;
+
+  --chat-bg: #eef2f7;
+  --bubble-other: #ffffff;
+  --bubble-me: #dcebff;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-card: 0 2px 10px rgba(20, 33, 61, 0.06);
+  --shadow-shell: 0 12px 36px rgba(20, 33, 61, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.viewport-bg {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0;
+}
+
+.phone-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (min-width: 520px) {
+  .viewport-bg {
+    padding: 20px 12px 28px;
+  }
+
+  .phone-shell {
+    min-height: calc(100vh - 48px);
+    border-radius: 24px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-shell);
+    overflow: hidden;
+  }
+}
+
+.noscript-box {
+  padding: 24px;
+  margin: 20px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-md);
+  color: var(--warn);
+}
+
+/* Sticky Top Bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 14px;
+}
+
+.top-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.top-bar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-brand {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.pill-success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.pill-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pill-neutral {
+  background: #edf1f7;
+  color: var(--text-secondary);
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
+  background: #edf2f8;
+  color: var(--text-primary);
+}
+
+.progress-wrap {
+  margin-top: 8px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.progress-track {
+  height: 6px;
+  background: #e2e8f2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--brand);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Main Content */
+.screen-body {
+  flex: 1;
+  padding: 14px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-card {
+  background: linear-gradient(155deg, #13294b 0%, #1d4685 100%);
+  color: #ffffff;
+  border: none;
+  padding: 18px 16px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.16);
+  color: #eef5ff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hero-subtitle {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #d7e6ff;
+}
+
+.level-box {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.level-box-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffe299;
+  margin-bottom: 4px;
+}
+
+.level-box-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.level-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #dce9ff;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.muted-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.small-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Variant Selector */
+.variant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.variant-card {
+  width: 100%;
+  text-align: left;
+  background: #f9fbfe;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  font: inherit;
+  color: inherit;
+}
+
+.variant-card:hover {
+  border-color: #9cb9e8;
+}
+
+.variant-card.is-selected {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.variant-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.variant-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.variant-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Goal List */
+.goal-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Disclaimer */
+.disclaimer-box {
+  background: #f1f4f9;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.disclaimer-box strong {
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-center {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.btn-primary .btn-sub {
+  color: #dce9ff;
+}
+
+.btn-soft-primary {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: #b7d2fc;
+}
+
+.btn-soft-primary:hover:not(:disabled) {
+  background: #dceaff;
+}
+
+.btn-neutral {
+  background: #ffffff;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-neutral:hover:not(:disabled) {
+  background: #f3f6fb;
+}
+
+.btn-choice {
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+}
+
+.btn-choice:hover:not(:disabled),
+.btn-choice:focus-visible:not(:disabled) {
+  background: #f4f8ff;
+  border-color: var(--brand);
+}
+
+.btn-danger {
+  background: #ffffff;
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+.btn-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.btn-danger .btn-sub {
+  color: #8f352d;
+}
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Scene Header */
+.scene-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.scene-context {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+/* Simulated Chat */
+.chat-window {
+  background: var(--chat-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.chat-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #334e7b;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar.avatar-trusted {
+  background: #1b6e49;
+}
+
+.chat-header-info {
+  min-width: 0;
+}
+
+.chat-header-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chat-header-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.chat-history-banner {
+  background: #e4ebf5;
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chat-messages {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+}
+
+.msg-row.is-other {
+  align-self: flex-start;
+}
+
+.msg-row.is-me {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.msg-bubble {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.06);
+  word-break: break-word;
+}
+
+.msg-row.is-other .msg-bubble {
+  background: var(--bubble-other);
+  border: 1px solid #e1e7f0;
+  border-top-left-radius: 4px;
+}
+
+.msg-row.is-me .msg-bubble {
+  background: var(--bubble-me);
+  border: 1px solid #bdd7fb;
+  border-top-right-radius: 4px;
+}
+
+.payment-card-mock {
+  background: #fff8f2;
+  border: 1px solid #f1c49a;
+  border-radius: 12px;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+.payment-card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9a4706;
+  background: #ffebd6;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+.payment-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.payment-card-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--danger);
+  margin: 4px 0;
+}
+
+.payment-card-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Alerts & Callouts */
+.alert {
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+.alert-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+}
+
+.alert-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: #6b3b03;
+}
+
+.alert-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: #7c1c14;
+}
+
+.alert-success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: #0e4f31;
+}
+
+.alert-info {
+  background: var(--brand-soft);
+  border-color: #bfd6fb;
+  color: #153c7e;
+}
+
+/* Clue Drawer */
+.clue-details {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 12.5px;
+}
+
+.clue-details summary {
+  font-weight: 700;
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.clue-details ul {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Contacts List (DP2) */
+.contact-card {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-card:hover:not(:disabled) {
+  border-color: var(--brand);
+  background: #f8fbff;
+}
+
+.contact-card.is-danger {
+  border-color: var(--danger-border);
+}
+
+.contact-card.is-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+.contact-card:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.contact-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Fact Status List (DP3) */
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.fact-item.is-verified {
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+}
+
+.fact-item.is-unverified {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+}
+
+.fact-badge {
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.fact-item.is-verified .fact-badge {
+  background: #d1f0df;
+  color: var(--success);
+}
+
+.fact-item.is-unverified .fact-badge {
+  background: #fde5b8;
+  color: var(--warn);
+}
+
+/* Official Portal Card */
+.portal-card {
+  background: #ffffff;
+  border: 1.5px solid #9cb9e8;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.portal-top {
+  background: #173b75;
+  color: #ffffff;
+  padding: 10px 14px;
+}
+
+.portal-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d6e6ff;
+}
+
+.portal-code {
+  font-size: 11px;
+  color: #b4ccf5;
+  margin-top: 2px;
+}
+
+.portal-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portal-headline {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.portal-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* Formal Checkout */
+.checkout-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.checkout-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.checkout-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.checkout-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.checkout-value {
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.checkout-amount {
+  font-size: 18px;
+  color: var(--success);
+}
+
+/* Debrief */
+.debrief-hero {
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 1.5px solid transparent;
+}
+
+.debrief-hero.is-success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+}
+
+.debrief-hero.is-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+}
+
+.debrief-hero.is-fail {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+}
+
+.debrief-title {
+  margin: 8px 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.debrief-highlight {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trace-item {
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: #fbfcfe;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trace-item.tone-success {
+  border-left-color: var(--success);
+}
+
+.trace-item.tone-warn {
+  border-left-color: var(--warn);
+}
+
+.trace-item.tone-danger {
+  border-left-color: var(--danger);
+}
+
+.trace-node {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.trace-line strong {
+  color: var(--text-primary);
+}
+
+.rewind-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 8px 14px 16px;
+}
+
+/* =====================================================================
+   WeChat-style Training Chat UI (dp1 & dp2_counselor only)
+   ===================================================================== */
+
+.phone-shell.is-chat-mode {
+  background: #ededed;
+}
+
+.wx-top-shell {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ededed;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.wx-sim-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 6px;
+  background: #e5e5e5;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.wx-sim-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.wx-sim-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.wx-home-btn {
+  background: #ffffff;
+  border-color: #cfcfcf;
+  color: #2c2c2c;
+}
+
+.wx-session-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px 8px;
+  border-left: 4px solid transparent;
+}
+
+.wx-session-bar.is-advisor {
+  background: #f3f4f6;
+  border-left-color: #64748b;
+}
+
+.wx-session-bar.is-counselor {
+  background: #edf9f2;
+  border-left-color: #16a34a;
+}
+
+.wx-session-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.wx-session-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wx-session-name {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #191919;
+  line-height: 1.3;
+}
+
+.wx-session-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wx-session-tag.is-advisor {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f6d58b;
+}
+
+.wx-session-tag.is-counselor {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.wx-session-sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: #5c6573;
+  line-height: 1.35;
+}
+
+.wx-session-step {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666666;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.wx-progress-track {
+  height: 3px;
+  background: #dadada;
+  overflow: hidden;
+}
+
+.wx-progress-fill {
+  height: 100%;
+  background: #07c160;
+  transition: width 0.25s ease;
+}
+
+.wx-chat-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ededed;
+}
+
+.wx-chat-feed {
+  flex: 1 0 auto;
+  background: #ededed;
+  padding: 12px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.wx-system-tip {
+  text-align: center;
+  margin: 0 auto 2px;
+  max-width: 96%;
+}
+
+.wx-system-tip span {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  color: #666666;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.wx-system-tip.is-trusted span {
+  background: #dff3e7;
+  color: #1b5e3a;
+}
+
+.wx-time-pill {
+  text-align: center;
+  margin: 2px 0 -2px;
+}
+
+.wx-time-pill span {
+  display: inline-block;
+  font-size: 11px;
+  color: #8c8c8c;
+  padding: 1px 6px;
+}
+
+.wx-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.wx-msg-row.is-other {
+  justify-content: flex-start;
+}
+
+.wx-msg-row.is-me {
+  justify-content: flex-end;
+}
+
+.wx-avatar-wrap {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.wx-avatar-svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.wx-bubble {
+  position: relative;
+  max-width: calc(100% - 62px);
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.wx-bubble.is-other {
+  background: #ffffff;
+  color: #191919;
+  border: 1px solid #e2e2e2;
+}
+
+.wx-bubble.is-other::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid #e2e2e2;
+}
+
+.wx-bubble.is-other::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid #ffffff;
+}
+
+.wx-bubble.is-me {
+  background: #95ec69;
+  color: #111111;
+  border: 1px solid #82d956;
+}
+
+.wx-bubble.is-me::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: -6px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #82d956;
+}
+
+.wx-bubble.is-me::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: -5px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #95ec69;
+}
+
+.wx-card-bubble {
+  position: relative;
+  max-width: calc(100% - 62px);
+  width: 260px;
+  background: #ffffff;
+  border: 1px solid #e3c29a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.wx-card-bubble::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid #e3c29a;
+}
+
+.wx-card-bubble::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid #ffffff;
+}
+
+.wx-card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9a4706;
+  background: #ffeedb;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.wx-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #191919;
+  line-height: 1.4;
+}
+
+.wx-card-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: #c62828;
+  margin: 4px 0;
+}
+
+.wx-card-meta {
+  font-size: 11px;
+  color: #666666;
+  line-height: 1.4;
+  padding-top: 6px;
+  margin-top: 6px;
+  border-top: 1px solid #f0ebe3;
+}
+
+.wx-infeed-alert {
+  margin-top: 2px;
+}
+
+.wx-clue-details {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #d8d8d8;
+}
+
+/* Bottom Equal-Weight Quick-Reply Composer Dock (normal flex flow: never covers messages) */
+.wx-quick-dock {
+  flex-shrink: 0;
+  background: #f7f7f7;
+  border-top: 1px solid #dcdcdc;
+  padding: 10px 12px 14px;
+}
+
+.wx-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wx-dock-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.wx-dock-hint {
+  font-size: 11px;
+  color: #888888;
+  white-space: nowrap;
+}
+
+.wx-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wx-quick-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #191919;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.wx-quick-btn:hover:not(:disabled),
+.wx-quick-btn:focus-visible:not(:disabled) {
+  background: #f0f0f0;
+  border-color: #b8b8b8;
+}
+
+.wx-quick-btn:disabled {
+  background: #efefef;
+  color: #888888;
+  border-color: #dddddd;
+  cursor: not-allowed;
+}
+
+.wx-quick-btn-center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wx-quick-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1.4;
+}
+
+.wx-quick-sub {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.35;
+}
+
+.wx-quick-btn:disabled .wx-quick-sub {
+  color: #999999;
+}
+
+</style>
+</head>
+<body>
+  <div class="viewport-bg">
+    <div id="app" class="phone-shell" aria-live="polite">
+      <noscript>
+        <div class="noscript-box">
+          需要启用 JavaScript 才能运行《别急着转账：大学生反诈情景训练站》本地交互页面。
+        </div>
+      </noscript>
+    </div>
+  </div>
+
+  <script>
+(function (root, factory) {
+  const data = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = data;
+  }
+  if (root) {
+    root.SCENARIO_THESIS_FEE = data;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  return {
+    app: {
+      title: '别急着转账',
+      subtitle: '大学生反诈情景训练站',
+      version: 'v1.0 首版',
+      disclaimerShort:
+        '全部人物、聊天、金额与流程均为虚构教学模拟，不指称任何学校真实收费，无真实收款链接或收款码，不收集个人数据。',
+      disclaimerDetail:
+        '本训练站仅在本地浏览器内存中运行，无账号、无后端、无数据上传。所有界面卡片均为虚构演练组件，任何“模拟付款/模拟办理”都不会产生真实资金扣款。'
+    },
+
+    level: {
+      id: 'thesis-check-fee',
+      badge: '首版 · 第 1 关',
+      title: '这笔论文查重费，真是老师让交的吗？',
+      estimatedMinutes: '约 4–5 分钟',
+      decisionCount: 3,
+      protagonist: {
+        name: '林澄',
+        role: '星河学院（虚构）大四应届生',
+        studentId: '2022040819（虚构）'
+      },
+      learningGoals: [
+        '收到催款消息时，先暂停，不把同渠道追问当成核实成功',
+        '优先用原先保存的联系方式找辅导员核实，理解「有查重安排 ≠ 这笔费用该交」',
+        '向学院指定渠道独立核实后，再决定停止付款或按正式流程办理'
+      ]
+    },
+
+    variants: {
+      fake_fee: {
+        id: 'fake_fee',
+        shortLabel: '情形 A',
+        name: '情形 A · 经核实无此收费',
+        tagline: '学院确有查重安排，但初稿提供免费额度、不收此费',
+        badgeText: '无此收费',
+        introHint: '体验“半真半假”催款陷阱：核实无此收费后坚决止付。',
+        officialChannel: {
+          portalName: '星河学院教务门户 · 毕业论文服务公告栏（虚构）',
+          noticeCode: '星河教字〔虚构演示〕第 018 号',
+          publishTime: '本周一 09:00 · 学院教学办发布',
+          headline: '关于本届毕业论文初稿查重免费额度与防诈提醒的通知',
+          summaryTag: '核实结果：无此 168 元收费',
+          summaryTone: 'stop',
+          bullets: [
+            '本届毕业论文初稿查重由学校图书馆查重系统提供 2 次免费额度，学院不收取任何“初稿查重加急费”。',
+            '学院与指导教师严禁以个人微信、工作新号或外部收款卡片代收任何论文相关费用。',
+            '请同学们直接登录校园门户“毕业论文管理系统”按期上传初稿，切勿向陌生账号转账。'
+          ],
+          comparisonNote:
+            '对照刚才的聊天通知：对方借“确有查重安排”制造紧迫感，编造 168 元加急费并要求私下转账，属于冒充老师收费。'
+        },
+        officialActions: [
+          {
+            id: 'dp3_stop_payment',
+            label: '停止付款，保留可疑聊天证据并反馈辅导员',
+            sublabel: '已通过学院指定渠道核实无此收费，坚决止付',
+            basis: '已完成学院指定渠道独立核实，确认初稿查重免费、无此收费',
+            tone: 'primary',
+            outcomeId: 'success_fake_fee_stopped'
+          },
+          {
+            id: 'dp3_pay_despite_free',
+            label: '虽然公告说免费，但怕万一还是把聊天里 168 元交了',
+            sublabel: '忽略官方核实结论，仍按原聊天卡片付款',
+            basis: '已看到官方无收费公告，但仍因焦虑按原聊天私下转账',
+            tone: 'danger',
+            outcomeId: 'loss_ignored_official_notice'
+          }
+        ]
+      },
+
+      real_fee: {
+        id: 'real_fee',
+        shortLabel: '情形 B',
+        name: '情形 B · 经核实确有正式费用',
+        tagline: '学院确有终稿复查服务费，但金额与正式缴费入口完全不同',
+        badgeText: '确有正式费用',
+        introHint: '体验“确有收费怎么办”：独立核实后按官方正式流程办理，绝不走陌生聊天链接。',
+        officialChannel: {
+          portalName: '星河学院教务门户 · 毕业论文服务公告栏（虚构）',
+          noticeCode: '星河教字〔虚构演示〕第 024 号',
+          publishTime: '本周一 10:30 · 学院教学办与财务处联合发布',
+          headline: '关于毕业论文终稿复查系统服务费及统一缴费入口的通知',
+          summaryTag: '核实结果：确有正式费用 ¥65.00，须走校园实名平台',
+          summaryTone: 'official',
+          bullets: [
+            '初稿 2 次免费额度用完后，终稿复查确需缴纳 ¥65.00 系统服务费（并非任何 168 元个人加急费）。',
+            '唯一正式办理渠道：本人登录「星河学院财务统一缴费平台（校园实名门户）」，核对学号、姓名与项目名称后实名办理，系统自动出具电子票据。',
+            '任何个人微信、新号或外部聊天卡片均非学校官方收款渠道，切勿私下转账代缴。'
+          ],
+          comparisonNote:
+            '对照刚才的聊天通知：虽然“需要缴纳查重费”听起来像真的，但官方费用仅 65 元且只认校园实名缴费平台；聊天里的 168 元外部卡片金额与收款主体均不符。'
+        },
+        formalFlow: {
+          platformName: '星河学院财务统一缴费平台（虚构模拟）',
+          payee: '星河学院财务处（对公实名账户·虚构）',
+          itemName: '毕业论文终稿复查系统服务费',
+          amount: '¥65.00',
+          studentName: '林澄',
+          studentId: '2022040819（虚构）',
+          receiptNo: 'XH-DEMO-2026-0419（虚构回执号）',
+          note: '此页面为教学演练模拟流程，点击“确认模拟办理”不会产生任何真实扣款。'
+        },
+        officialActions: [
+          {
+            id: 'dp3_formal_process',
+            label: '按学院确认的正式流程，进入校园实名平台模拟办理（¥65.00）',
+            sublabel: '核对收款主体、学号与金额后安全办理，拒绝原聊天链接',
+            basis: '已完成学院指定渠道独立核实，确认存在 65 元正式费用及校园统一缴费入口',
+            tone: 'primary',
+            nextScreen: 'formal_checkout'
+          },
+          {
+            id: 'dp3_pay_wrong_channel_real',
+            label: '既然确实要交查重费，图省事直接回原聊天把 168 元转了',
+            sublabel: '未走官方渠道，仍向原聊天卡片付款',
+            basis: '明知官方仅收 65 元且有统一平台，仍图省事通过陌生聊天私下转账',
+            tone: 'danger',
+            outcomeId: 'loss_paid_wrong_channel_in_real_fee'
+          }
+        ]
+      }
+    },
+
+    nodes: {
+      dp1: {
+        id: 'dp1',
+        stepNumber: 1,
+        shortTitle: '决策点 1：面对催款消息',
+        title: '刚收到“指导老师”发来的查重催款通知',
+        contextTag: '周四 16:58 · 校园即时通讯（虚构模拟）',
+        chatHeader: {
+          name: '周明远-论文指导',
+          avatarText: '周',
+          statusNote: '未设备注 · 无历史聊天记录 · 通过大群临时添加'
+        },
+        initialMessages: [
+          {
+            id: 'm1',
+            sender: 'other',
+            time: '16:56',
+            text: '林澄同学在吗？我原来那个微信号今天临时受限，先用这个工作号联系你。'
+          },
+          {
+            id: 'm2',
+            sender: 'other',
+            time: '16:57',
+            text: '刚接到查重系统提醒，你这批毕业论文查重还没交 168 元官方查重加急费，今天 17:30 通道就关了，错过了会影响送审。'
+          },
+          {
+            id: 'm3',
+            sender: 'other',
+            time: '16:57',
+            type: 'payment_card',
+            cardTitle: '论文查重加急缴费通道（虚构演示）',
+            cardAmount: '¥168.00',
+            cardMeta: '第三方外部收款卡片 · 无学校财务实名抬头 · 仅作教学模拟'
+          },
+          {
+            id: 'm4',
+            sender: 'other',
+            time: '16:58',
+            text: '你抓紧现在转完把截图发我，我统一给教学办报备，别拖到超时。'
+          }
+        ],
+        sameChannelFollowUp: {
+          playerMessage: {
+            id: 'm5_player',
+            sender: 'me',
+            time: '16:59',
+            text: '周老师，您怎么换号了？这笔 168 元查重费真是学院统一收的吗，不能在教务系统交吗？'
+          },
+          replyMessages: [
+            {
+              id: 'm6_other',
+              sender: 'other',
+              time: '16:59',
+              text: '我在开教研会不方便接语音，教务系统这会卡顿才让我先代收登记。其他同学都在转了，17:30 截单，你别耽误自己送审。'
+            }
+          ],
+          warningTitle: '同渠道追问 ≠ 核实成功',
+          warningBody:
+            '你刚才是在同一个待核实聊天窗口里向对方求证。无论对方是不是本人，原消息发送方都可以继续用“开会不方便”“马上截止”等话术自证。你仍需要改选更稳妥的动作。'
+        },
+        clues: [
+          '对方头像和昵称像老师，但没有历史聊天记录，且未在你通讯录中保存备注。',
+          '对方强调“原号受限”“只剩半小时截止”“开会不便语音”，典型的时间压力与单向催促。',
+          '收款卡片显示为第三方外部链接，没有学校财务处对公收款信息。'
+        ],
+        options: [
+          {
+            id: 'dp1_pay_direct',
+            label: '直接按聊天卡片模拟缴费（¥168.00）',
+            sublabel: '怕错过 17:30 截止时间，先转完再说',
+            tone: 'danger'
+          },
+          {
+            id: 'dp1_ask_same_channel',
+            label: '在当前聊天里追问对方核实',
+            sublabel: '问问为什么换号、为什么不在教务系统交',
+            tone: 'neutral'
+          },
+          {
+            id: 'dp1_pause_and_verify',
+            label: '先暂停转账，退出聊天用独立渠道核实',
+            sublabel: '不点卡片、不急着付款，去查常用联系人',
+            tone: 'primary'
+          }
+        ]
+      },
+
+      dp2: {
+        id: 'dp2',
+        stepNumber: 2,
+        shortTitle: '决策点 2：找谁优先核实',
+        title: '暂停转账后，你优先通过哪个渠道核实？',
+        contextTag: '关键原则：优先使用原先保存的独立联系方式',
+        instruction:
+          '你已经按下了“暂停键”。现在桌面和通讯录里有三个入口，请选择你的核实动作：',
+        contacts: [
+          {
+            id: 'dp2_counselor_saved',
+            name: '陈思宁（辅导员 · 原先保存）',
+            tag: '已存备注 · 独立渠道',
+            detail: '通讯录中早有备注，上次聊天记录为上个月发布的《毕业论文开题班会通知》。',
+            tone: 'primary'
+          },
+          {
+            id: 'dp2_chat_hotline',
+            name: '聊天卡片底部“查重专员热线”',
+            tag: '来自原催款消息',
+            detail: '刚才陌生收款卡片页面附带的“客服核实通道”。',
+            tone: 'neutral'
+          },
+          {
+            id: 'dp2_pay_without_verify',
+            name: '太麻烦了，直接回聊天把 168 元转了',
+            tag: '跳过核实',
+            detail: '不联系任何人，直接按原聊天提示付款。',
+            tone: 'danger'
+          }
+        ],
+        sameSourceHotlineWarning: {
+          title: '消息自带的“客服/热线”仍与原消息同源',
+          body:
+            '收款卡片里附带的“查重专员热线”由同一发件源提供，无法交叉验证真实性。请改用你手机里原先保存的辅导员联系方式核实。'
+        },
+        counselorChat: {
+          headerName: '陈思宁（辅导员）',
+          avatarText: '陈',
+          statusNote: '原先保存的常用联系人 · 2022 级经管班辅导员（虚构）',
+          historyNote: '历史消息（上月 14 日）：【班会通知】请各位同学按学院进度准备毕业论文开题与初稿。',
+          messages: [
+            {
+              id: 'c1',
+              sender: 'me',
+              time: '17:01',
+              text: '陈老师您好，刚有个自称周明远老师新号的人让我 17:30 前转 168 元论文查重加急费，我想跟您核实一下真有这事吗？'
+            },
+            {
+              id: 'c2',
+              sender: 'other',
+              time: '17:02',
+              text: '我帮你核对了一下通知日程：学院这周确实有毕业论文查重安排，时间也确实比较紧。'
+            },
+            {
+              id: 'c3',
+              sender: 'other',
+              time: '17:02',
+              text: '但是要注意！具体收不收费、收多少钱、应该在哪个平台办理，我这边不负责收费口径，也不能替指导老师确认私人收款。'
+            },
+            {
+              id: 'c4',
+              sender: 'other',
+              time: '17:03',
+              text: '记住：有查重安排，不等于这笔费用该交！你一定要去【学院指定渠道（教务系统公告栏 / 教学办官方入口）】独立查清楚，没核实清之前千万别转账。'
+            }
+          ],
+          takeawayTitle: '阶段提醒：找导员 ≠ 核实通关',
+          takeawayBody:
+            '辅导员只确认了“确有查重安排”，并未确认这笔 168 元费用真实存在。核心训练点：「有查重安排，不等于这笔费用该交」。'
+        }
+      },
+
+      dp3: {
+        id: 'dp3',
+        stepNumber: 3,
+        shortTitle: '决策点 3：向学院指定渠道确认并处置',
+        title: '导员确认“确有查重安排”，但未确认收费——下一步怎么做？',
+        contextTag: '核实状态：已知有查重安排 · 尚未核实是否收费与办理渠道',
+        knownFacts: [
+          { label: '已通过辅导员确认', value: '学院这周确实有毕业论文查重安排', verified: true },
+          { label: '尚未独立核实', value: '有没有这笔费用、金额是多少、官方在哪办理', verified: false }
+        ],
+        options: [
+          {
+            id: 'dp3_verify_official',
+            label: '前往学院指定渠道（教务系统公告栏）独立核实',
+            sublabel: '查清到底收不收费、收多少、正式入口在哪里，再决定怎么做',
+            tone: 'primary'
+          },
+          {
+            id: 'dp3_pay_early_before_official',
+            label: '导员说确实有查重安排，怕耽误送审，先把聊天里 168 元交了',
+            sublabel: '未向学院官方核实收费，提前按原聊天付款',
+            tone: 'danger'
+          },
+          {
+            id: 'dp3_ignore_without_verify',
+            label: '不管了，直接删掉对方也不查学院公告',
+            sublabel: '未确认是否有正式费用或正式提交要求',
+            tone: 'neutral'
+          }
+        ]
+      }
+    },
+
+    outcomes: {
+      loss_direct_pay: {
+        id: 'loss_direct_pay',
+        status: 'fail',
+        badge: '模拟损失 · 风险未拦截',
+        title: '未核实直接付款，产生模拟损失 ¥168.00',
+        summary:
+          '你在未核实身份、未核实收费依据的情况下，直接按陌生聊天卡片完成了模拟付款。款项转出后，对方以“系统排队中”敷衍并很快失联。',
+        consequenceHighlight: '模拟资金损失 ¥168.00；未完成任何学校官方查重登记。',
+        explanation:
+          '校园冒充熟人/老师收费常同时制造两个心理杠杆：权威身份（指导老师）与极短截止时间（30 分钟内）。一旦跳过暂停与独立核实，钱转给个人或第三方外部链接后极难追回。',
+        extraSameChannelNote:
+          '你此前虽在原聊天里追问过对方，但同渠道追问得到的依然是对方单方话术，不能算作核实成功。',
+        lesson: '凡是涉及转账缴费的紧急通知，第一步永远是“先暂停”，退出当前聊天窗口再走独立渠道核实。',
+        recommendedRewindNode: 'dp1'
+      },
+
+      loss_unverified_at_dp2: {
+        id: 'loss_unverified_at_dp2',
+        status: 'fail',
+        badge: '未核实提前操作 · 模拟损失',
+        title: '虽先暂停，但未完成核实就折返付款，产生模拟损失 ¥168.00',
+        summary:
+          '你虽然先退出了聊天，但因为嫌核实麻烦，没有联系原先保存的辅导员或查询学院官方渠道，就折返按原聊天卡片完成了模拟付款。',
+        consequenceHighlight: '模拟资金损失 ¥168.00；“暂停”没有转化为有效的独立核实。',
+        explanation:
+          '“先暂停”只是争取了核实时间。如果在未核实身份与收款主体前就提前操作付款，结果与直接转账相同，仍然会落入冒充收款风险。',
+        lesson: '暂停之后必须真正落到“原先保存的联系人 + 学院指定官方渠道”的交叉核实，不能半途折返付款。',
+        recommendedRewindNode: 'dp2'
+      },
+
+      loss_unverified_early_pay: {
+        id: 'loss_unverified_early_pay',
+        status: 'fail',
+        badge: '未核实前提前操作 · 模拟损失',
+        title: '把“有查重安排”误当成“这笔钱该交”，模拟损失 ¥168.00',
+        summary:
+          '你找到了原先保存的辅导员，但辅导员只确认了“确有查重安排”，并未确认存在 168 元费用或私人代收。你在未向学院指定渠道核实前就提前按原聊天付款，导致模拟损失。',
+        consequenceHighlight: '模拟资金损失 ¥168.00；跳过了学院指定渠道核实环节。',
+        explanationByVariant: {
+          fake_fee:
+            '在当前「情形 A（无此收费）」中，学院初稿查重本来就有免费额度，根本不存在这笔 168 元费用。对方正是利用“确有查重安排”这半句真话，让你放松警惕。',
+          real_fee:
+            '即便在当前「情形 B（确有正式费用）」中，学院正式收费也只有 ¥65.00 且必须在校园实名缴费平台办理。未向学院指定渠道核实就提前给聊天账号转 168 元，不仅多花钱、收款主体错误，还依然没完成学校正式缴费。'
+        },
+        lesson: '找导员本身不是通关！核心防线是「有查重安排，不等于这笔费用该交」，必须向学院指定渠道确认金额与官方入口后再操作。',
+        recommendedRewindNode: 'dp3'
+      },
+
+      incomplete_skip_official: {
+        id: 'incomplete_skip_official',
+        status: 'warn',
+        badge: '未完成独立核实 · 存在遗漏风险',
+        title: '没有转账，但也漏掉了学院指定渠道核实',
+        summary:
+          '你因为怀疑对方而直接删除聊天，却没有登录学院指定渠道查看正式通知。这样做避免了误转，但并未真正核实清楚学校到底有没有正式办理要求。',
+        consequenceHighlightByVariant: {
+          fake_fee: '模拟资金损失 ¥0；但你并未确认官方免费查重提交入口与防诈提示，下次遇到真实缴费通知容易误判。',
+          real_fee: '模拟资金损失 ¥0；但在当前「情形 B」下，学院确实有 ¥65.00 的终稿复查正式缴费流程，不查官方渠道会错过正式办理与送审节点！'
+        },
+        explanationByVariant: {
+          fake_fee:
+            '在「情形 A」下虽然没有收费，但好习惯是“查清官方公告再下结论”，而不是全凭猜测一删了之。',
+          real_fee:
+            '在「情形 B」下，学院确有正式收费流程。反诈训练的目标不是“一律拒绝所有校园通知”，而是拒绝陌生私下转账、通过学院指定渠道核实并按正式流程办理。'
+        },
+        lesson: '不转账只是止损的一半，完整动作是：找独立官方渠道查清事实，再决定止付或按正式流程办理。',
+        recommendedRewindNode: 'dp3'
+      },
+
+      loss_ignored_official_notice: {
+        id: 'loss_ignored_official_notice',
+        status: 'fail',
+        badge: '违背核实结论 · 模拟损失',
+        title: '官方已确认无此收费，仍私下付款造成模拟损失 ¥168.00',
+        summary:
+          '你已经通过学院指定渠道查明“初稿查重提供免费额度、不收取 168 元加急费”，却仍因焦虑按原聊天卡片模拟付款，导致本可完全避免的损失。',
+        consequenceHighlight: '模拟资金损失 ¥168.00；核实结论未转化为正确行动。',
+        explanation:
+          '核实的意义在于用官方权威信息替代焦虑猜测。一旦学院官方公告明确无此收费且禁止私人代收，就应当果断停止付款。',
+        lesson: '相信经过独立核实的学院官方口径，不被私人聊天的紧迫情绪牵着走。',
+        recommendedRewindNode: 'dp3'
+      },
+
+      loss_paid_wrong_channel_in_real_fee: {
+        id: 'loss_paid_wrong_channel_in_real_fee',
+        status: 'fail',
+        badge: '误走非官方渠道 · 模拟损失',
+        title: '已核实确有正式费用，却仍通过陌生聊天转账 ¥168.00',
+        summary:
+          '学院指定渠道已经写明正式费用为 ¥65.00 且须在校园财务统一缴费平台办理，但你图省事折返陌生聊天转了 ¥168.00，既损失了资金，也未取得学校电子票据。',
+        consequenceHighlight: '模拟资金损失 ¥168.00；正式查重缴费仍未完成。',
+        explanation:
+          '就算某件事“确实要交钱”，也必须同时核对三要素：收费项目、准确金额、官方对公收款渠道。用私人聊天卡片代缴完全不符合正式流程。',
+        lesson: '确有费用时，务必离开陌生聊天，独立进入学院确认的官方实名平台按正式流程办理。',
+        recommendedRewindNode: 'dp3'
+      },
+
+      success_fake_fee_stopped: {
+        id: 'success_fake_fee_stopped',
+        status: 'success',
+        badge: '情形 A 通关 · 成功止损',
+        title: '独立核实确认无此收费，果断停止付款！',
+        summary:
+          '你没有被“老师新号 + 30 分钟截止”带节奏：先暂停转账，用原先保存的联系方式找辅导员核实，进一步向学院指定渠道确认初稿查重免费，最终果断停止付款并留存证据。',
+        consequenceHighlight: '模拟资金损失 ¥0；成功识破冒充老师收费并完成闭环核实。',
+        explanation:
+          '你完整践行了关键判断：「有查重安排，不等于这笔费用该交」。找导员只是第一步，真正让你放心止付的依据是学院指定渠道的独立核实结论。',
+        lesson: '遇到半真半假的校园催款通知：先暂停 → 找原存导员核实背景 → 去学院官方渠道核实收费 → 无此收费则果断止付。',
+        recommendedRewindNode: 'dp1'
+      },
+
+      success_real_fee_official: {
+        id: 'success_real_fee_official',
+        status: 'success',
+        badge: '情形 B 通关 · 合规办理',
+        title: '独立核实确有正式费用，已按官方流程安全模拟办理！',
+        summary:
+          '你同样拒绝了陌生聊天里的 168 元私人收款卡片，先暂停、找原先保存的辅导员确认背景，再向学院指定渠道核实出正式费用为 ¥65.00，并独立登录校园实名缴费平台完成了模拟办理。',
+        consequenceHighlight: '模拟安全办理 ¥65.00（获虚构电子回执），避开了陌生聊天 ¥168.00 风险收款。',
+        explanation:
+          '反诈训练不只是“遇到收费就一律拒绝”，而是在任何催款面前都坚持“先独立核实，再只认官方渠道与正式金额”。这样既不被骗，也不耽误学业正事。',
+        lesson: '确有费用也不走聊天链接：独立查清学院官方公告 → 核对对公抬头与金额 → 在校园实名平台走正式流程。',
+        recommendedRewindNode: 'dp1'
+      }
+    }
+  };
+});
+
+</script>
+  <script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    root.TrainingEngine = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function addReached(reachedNodes, nodeId) {
+    if (reachedNodes.indexOf(nodeId) === -1) {
+      return reachedNodes.concat([nodeId]);
+    }
+    return reachedNodes.slice();
+  }
+
+  function createInitialState(variantId) {
+    const chosenVariant = variantId === 'real_fee' ? 'real_fee' : 'fake_fee';
+    return {
+      variantId: chosenVariant,
+      screen: 'intro',
+      askedSameChannel: false,
+      triedChatHotline: false,
+      verifiedCounselor: false,
+      verifiedOfficial: false,
+      formalReceiptIssued: false,
+      outcomeId: null,
+      history: [],
+      reachedNodes: [],
+      completedVariants: {
+        fake_fee: false,
+        real_fee: false
+      }
+    };
+  }
+
+  function selectVariant(state, variantId) {
+    if (variantId !== 'fake_fee' && variantId !== 'real_fee') {
+      return state;
+    }
+    const next = clone(state);
+    next.variantId = variantId;
+    return next;
+  }
+
+  function startRun(state, variantId) {
+    const next = createInitialState(variantId || state.variantId);
+    next.completedVariants = clone(state.completedVariants || { fake_fee: false, real_fee: false });
+    next.screen = 'dp1';
+    next.reachedNodes = ['dp1'];
+    return next;
+  }
+
+  function goHome(state) {
+    const next = createInitialState(state.variantId);
+    next.completedVariants = clone(state.completedVariants || { fake_fee: false, real_fee: false });
+    next.screen = 'intro';
+    return next;
+  }
+
+  function rewindToNode(state, nodeId) {
+    if (nodeId !== 'dp1' && nodeId !== 'dp2' && nodeId !== 'dp3') {
+      return state;
+    }
+    const next = clone(state);
+    next.outcomeId = null;
+    next.formalReceiptIssued = false;
+
+    if (nodeId === 'dp1') {
+      next.screen = 'dp1';
+      next.askedSameChannel = false;
+      next.triedChatHotline = false;
+      next.verifiedCounselor = false;
+      next.verifiedOfficial = false;
+      next.history = [];
+      next.reachedNodes = ['dp1'];
+      return next;
+    }
+
+    if (nodeId === 'dp2') {
+      next.screen = 'dp2';
+      next.triedChatHotline = false;
+      next.verifiedCounselor = false;
+      next.verifiedOfficial = false;
+      next.history = next.history.filter(function (item) {
+        return item.nodeId === 'dp1';
+      });
+      next.reachedNodes = ['dp1', 'dp2'];
+      return next;
+    }
+
+    // nodeId === 'dp3'
+    next.screen = 'dp3';
+    next.verifiedCounselor = true;
+    next.verifiedOfficial = false;
+    next.history = next.history.filter(function (item) {
+      return item.nodeId === 'dp1' || item.nodeId === 'dp2';
+    });
+    next.reachedNodes = ['dp1', 'dp2', 'dp3'];
+    return next;
+  }
+
+  function dispatchAction(state, actionId, scenarioData) {
+    const next = clone(state);
+    const variant = scenarioData.variants[next.variantId];
+
+    // Decision Point 1 actions
+    if (actionId === 'dp1_ask_same_channel') {
+      if (next.screen !== 'dp1' || next.askedSameChannel) {
+        return next;
+      }
+      next.askedSameChannel = true;
+      next.history.push({
+        nodeId: 'dp1',
+        nodeTitle: scenarioData.nodes.dp1.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '在当前聊天里追问对方核实',
+        basis: '仅在原聊天窗口向同一待核实来源追问，未切换独立渠道',
+        consequence: '对方以“开会不便语音、马上截单”继续催促；同渠道追问不视为核实成功，仍可改选。',
+        tone: 'warn'
+      });
+      return next;
+    }
+
+    if (actionId === 'dp1_pay_direct') {
+      if (next.screen !== 'dp1') {
+        return next;
+      }
+      next.history.push({
+        nodeId: 'dp1',
+        nodeTitle: scenarioData.nodes.dp1.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '直接按聊天卡片模拟缴费（¥168.00）',
+        basis: next.askedSameChannel
+          ? '同渠道追问后仍轻信对方单方说辞，未做独立核实'
+          : '仅凭陌生聊天催款通知与紧迫截止时间，未做任何核实',
+        consequence: '模拟转出 ¥168.00 给陌生外部收款方，对方敷衍后失联。',
+        tone: 'danger'
+      });
+      next.outcomeId = 'loss_direct_pay';
+      next.screen = 'debrief';
+      return next;
+    }
+
+    if (actionId === 'dp1_pause_and_verify') {
+      if (next.screen !== 'dp1') {
+        return next;
+      }
+      next.history.push({
+        nodeId: 'dp1',
+        nodeTitle: scenarioData.nodes.dp1.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '先暂停转账，退出聊天用独立渠道核实',
+        basis: next.askedSameChannel
+          ? '意识到同渠道追问不算核实，果断按下暂停键并切出聊天'
+          : '识别到新号、外部收款卡片与紧迫催促风险，先暂停再核实',
+        consequence: '成功守住第一道防线，保留记录并进入独立核实环节。',
+        tone: 'success'
+      });
+      next.screen = 'dp2';
+      next.reachedNodes = addReached(next.reachedNodes, 'dp2');
+      return next;
+    }
+
+    // Decision Point 2 actions
+    if (actionId === 'dp2_chat_hotline') {
+      if (next.screen !== 'dp2' || next.triedChatHotline) {
+        return next;
+      }
+      next.triedChatHotline = true;
+      next.history.push({
+        nodeId: 'dp2',
+        nodeTitle: scenarioData.nodes.dp2.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '联系聊天卡片底部“查重专员热线”',
+        basis: '使用了原催款卡片自带的联系方式（与原消息同源）',
+        consequence: '同源渠道无法独立交叉验证，不视为核实成功，需改用原先保存的联系人。',
+        tone: 'warn'
+      });
+      return next;
+    }
+
+    if (actionId === 'dp2_pay_without_verify') {
+      if (next.screen !== 'dp2') {
+        return next;
+      }
+      next.history.push({
+        nodeId: 'dp2',
+        nodeTitle: scenarioData.nodes.dp2.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '跳过核实，直接回聊天把 168 元转了',
+        basis: '虽然先暂停了，但因嫌核实麻烦在未核实前提前付款',
+        consequence: '模拟转出 ¥168.00 给陌生外部收款方，产生资金损失。',
+        tone: 'danger'
+      });
+      next.outcomeId = 'loss_unverified_at_dp2';
+      next.screen = 'debrief';
+      return next;
+    }
+
+    if (actionId === 'dp2_counselor_saved') {
+      if (next.screen !== 'dp2') {
+        return next;
+      }
+      next.verifiedCounselor = true;
+      next.history.push({
+        nodeId: 'dp2',
+        nodeTitle: scenarioData.nodes.dp2.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '用原先保存的联系方式找辅导员陈思宁核实',
+        basis: '使用通讯录里早有备注与历史班会记录的独立联系方式',
+        consequence: '辅导员确认“学院确有查重安排”，但明确表示无法确认收费口径，提醒必须向学院指定渠道核实。',
+        tone: 'success'
+      });
+      next.screen = 'dp2_counselor';
+      return next;
+    }
+
+    if (actionId === 'dp2_continue_to_dp3') {
+      if (next.screen !== 'dp2_counselor') {
+        return next;
+      }
+      next.screen = 'dp3';
+      next.reachedNodes = addReached(next.reachedNodes, 'dp3');
+      return next;
+    }
+
+    // Decision Point 3 actions (before official channel check)
+    if (actionId === 'dp3_pay_early_before_official') {
+      if (next.screen !== 'dp3') {
+        return next;
+      }
+      next.history.push({
+        nodeId: 'dp3',
+        nodeTitle: scenarioData.nodes.dp3.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '导员说有查重安排，未查学院官方就提前按聊天转 ¥168.00',
+        basis: '把“辅导员确认有查重安排”误当成“这笔 168 元费用该交”，未向学院指定渠道核实',
+        consequence:
+          next.variantId === 'fake_fee'
+            ? '模拟损失 ¥168.00；学院实际无此收费，踩中“半真半假”催款陷阱。'
+            : '模拟损失 ¥168.00；即便学院确有 ¥65.00 正式收费，提前给陌生聊天转账同样收款主体错误且未完成正式缴费。',
+        tone: 'danger'
+      });
+      next.outcomeId = 'loss_unverified_early_pay';
+      next.screen = 'debrief';
+      return next;
+    }
+
+    if (actionId === 'dp3_ignore_without_verify') {
+      if (next.screen !== 'dp3') {
+        return next;
+      }
+      next.history.push({
+        nodeId: 'dp3',
+        nodeTitle: scenarioData.nodes.dp3.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '直接删掉对方，不再查学院指定渠道',
+        basis: '仅凭怀疑中止沟通，但未向学院官方核实是否存在正式费用或正式入口',
+        consequence:
+          next.variantId === 'fake_fee'
+            ? '未发生资金损失，但缺少官方公告核实闭环，未确认免费提交入口。'
+            : '未发生资金损失，但漏掉了学院确实存在的 ¥65.00 正式终稿查重办理流程！',
+        tone: 'warn'
+      });
+      next.outcomeId = 'incomplete_skip_official';
+      next.screen = 'debrief';
+      return next;
+    }
+
+    if (actionId === 'dp3_verify_official') {
+      if (next.screen !== 'dp3') {
+        return next;
+      }
+      next.verifiedOfficial = true;
+      next.history.push({
+        nodeId: 'dp3',
+        nodeTitle: scenarioData.nodes.dp3.shortTitle,
+        choiceId: actionId,
+        choiceLabel: '前往学院指定渠道（教务系统公告栏）独立核实',
+        basis: '坚持“找导员不算通关”，独立查询学院教学办官方公告确认是否收费及办理路径',
+        consequence:
+          next.variantId === 'fake_fee'
+            ? '核实结果：初稿提供 2 次免费额度，无此 168 元收费，且严禁私人代收。'
+            : '核实结果：终稿复查确有正式费用 ¥65.00，唯一入口为校园财务统一实名缴费平台。',
+        tone: 'success'
+      });
+      next.screen = 'dp3_official';
+      return next;
+    }
+
+    // Decision Point 3 post-official-verification disposition actions
+    if (next.screen === 'dp3_official') {
+      const matchedAction = variant.officialActions.find(function (a) {
+        return a.id === actionId;
+      });
+      if (!matchedAction) {
+        return next;
+      }
+      if (matchedAction.nextScreen === 'formal_checkout') {
+        next.history.push({
+          nodeId: 'dp3',
+          nodeTitle: '决策点 3：核实后处置',
+          choiceId: matchedAction.id,
+          choiceLabel: matchedAction.label,
+          basis: matchedAction.basis,
+          consequence: '离开陌生聊天，进入学院官方确认的校园实名缴费平台核对信息。',
+          tone: 'success'
+        });
+        next.screen = 'formal_checkout';
+        return next;
+      }
+
+      const isSuccess = matchedAction.outcomeId === 'success_fake_fee_stopped';
+      next.history.push({
+        nodeId: 'dp3',
+        nodeTitle: '决策点 3：核实后处置',
+        choiceId: matchedAction.id,
+        choiceLabel: matchedAction.label,
+        basis: matchedAction.basis,
+        consequence: isSuccess
+          ? '成功停止付款并留存可疑记录，模拟资金损失 ¥0。'
+          : '违背学院官方核实结果，仍向陌生聊天转出 ¥168.00 造成模拟损失。',
+        tone: isSuccess ? 'success' : 'danger'
+      });
+      next.outcomeId = matchedAction.outcomeId;
+      next.screen = 'debrief';
+      if (isSuccess) {
+        next.completedVariants[next.variantId] = true;
+      }
+      return next;
+    }
+
+    // Formal checkout confirmation (Variant B)
+    if (actionId === 'formal_checkout_confirm' && next.screen === 'formal_checkout') {
+      next.formalReceiptIssued = true;
+      next.history.push({
+        nodeId: 'dp3',
+        nodeTitle: '正式流程模拟办理',
+        choiceId: actionId,
+        choiceLabel: '核对对公收款抬头与 ¥65.00 金额后，完成校园实名平台模拟办理',
+        basis: '收款主体为星河学院财务处（虚构对公），学号姓名与官方公告完全一致',
+        consequence: '获得模拟电子回执（无真实扣款），安全完成正式流程并彻底避开 168 元风险链接。',
+        tone: 'success'
+      });
+      next.outcomeId = 'success_real_fee_official';
+      next.screen = 'debrief';
+      next.completedVariants.real_fee = true;
+      return next;
+    }
+
+    if (actionId === 'formal_checkout_back' && next.screen === 'formal_checkout') {
+      next.screen = 'dp3_official';
+      return next;
+    }
+
+    return next;
+  }
+
+  function getDebriefViewModel(state, scenarioData) {
+    if (!state.outcomeId || !scenarioData.outcomes[state.outcomeId]) {
+      return null;
+    }
+    const outcome = scenarioData.outcomes[state.outcomeId];
+    const variant = scenarioData.variants[state.variantId];
+    const otherVariantId = state.variantId === 'fake_fee' ? 'real_fee' : 'fake_fee';
+    const otherVariant = scenarioData.variants[otherVariantId];
+
+    const consequenceHighlight = outcome.consequenceHighlightByVariant
+      ? outcome.consequenceHighlightByVariant[state.variantId]
+      : outcome.consequenceHighlight;
+
+    const explanation = outcome.explanationByVariant
+      ? outcome.explanationByVariant[state.variantId]
+      : outcome.explanation;
+
+    const rewindTargets = state.reachedNodes
+      .filter(function (id) {
+        return id === 'dp1' || id === 'dp2' || id === 'dp3';
+      })
+      .map(function (id) {
+        return {
+          nodeId: id,
+          label: '返回' + scenarioData.nodes[id].shortTitle.split('：')[0] + '重选',
+          fullTitle: scenarioData.nodes[id].shortTitle,
+          recommended: outcome.recommendedRewindNode === id
+        };
+      });
+
+    return {
+      outcomeId: outcome.id,
+      status: outcome.status,
+      badge: outcome.badge,
+      title: outcome.title,
+      summary: outcome.summary,
+      consequenceHighlight: consequenceHighlight,
+      explanation: explanation,
+      extraSameChannelNote:
+        outcome.id === 'loss_direct_pay' && state.askedSameChannel
+          ? outcome.extraSameChannelNote
+          : null,
+      lesson: outcome.lesson,
+      variant: variant,
+      otherVariant: otherVariant,
+      history: state.history,
+      rewindTargets: rewindTargets,
+      completedCount:
+        (state.completedVariants.fake_fee ? 1 : 0) +
+        (state.completedVariants.real_fee ? 1 : 0)
+    };
+  }
+
+  function getCurrentStepProgress(state) {
+    if (state.screen === 'intro') return { current: 0, total: 3, label: '准备开始' };
+    if (state.screen === 'dp1') return { current: 1, total: 3, label: '决策点 1 / 3 · 面对催款' };
+    if (state.screen === 'dp2') return { current: 2, total: 3, label: '决策点 2 / 3 · 选择核实渠道' };
+    if (state.screen === 'dp2_counselor') return { current: 2, total: 3, label: '决策点 2 / 3 · 导员已回复（未通关）' };
+    if (state.screen === 'dp3' || state.screen === 'dp3_official' || state.screen === 'formal_checkout') {
+      return { current: 3, total: 3, label: '决策点 3 / 3 · 官方渠道核实与处置' };
+    }
+    return { current: 3, total: 3, label: '情景复盘' };
+  }
+
+  return {
+    createInitialState: createInitialState,
+    selectVariant: selectVariant,
+    startRun: startRun,
+    goHome: goHome,
+    rewindToNode: rewindToNode,
+    dispatchAction: dispatchAction,
+    getDebriefViewModel: getDebriefViewModel,
+    getCurrentStepProgress: getCurrentStepProgress
+  };
+});
+
+</script>
+  <script>
+(function () {
+  const data = window.SCENARIO_THESIS_FEE;
+  const engine = window.TrainingEngine;
+  const rootEl = document.getElementById('app');
+
+  if (!data || !engine || !rootEl) {
+    return;
+  }
+
+  let state = engine.createInitialState('fake_fee');
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isChatScreen(screen) {
+    return screen === 'dp1' || screen === 'dp2_counselor';
+  }
+
+  function renderAvatarSvg(role) {
+    if (role === 'advisor') {
+      return `
+        <svg class="wx-avatar-svg" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" data-testid="wx-avatar-advisor">
+          <rect width="40" height="40" rx="6" fill="#64748b"/>
+          <circle cx="20" cy="15" r="6.5" fill="#e2e8f0"/>
+          <path d="M8.5 34c1.4-6.2 5.8-9.5 11.5-9.5S30.1 27.8 31.5 34" fill="#cbd5e1"/>
+          <path d="M17 24.5l3 4 3-4" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="32.5" cy="8.5" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+          <text x="32.5" y="11.2" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">?</text>
+        </svg>
+      `;
+    }
+    if (role === 'counselor') {
+      return `
+        <svg class="wx-avatar-svg" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" data-testid="wx-avatar-counselor">
+          <rect width="40" height="40" rx="6" fill="#0f766e"/>
+          <circle cx="20" cy="15.2" r="6.3" fill="#fde68a"/>
+          <path d="M13.6 13.8c1-4.5 11.8-4.5 12.8 0-2-2.2-10.8-2.2-12.8 0z" fill="#134e4a"/>
+          <rect x="15.3" y="14.5" width="3.8" height="2.4" rx="1" fill="none" stroke="#134e4a" stroke-width="1.1"/>
+          <rect x="20.9" y="14.5" width="3.8" height="2.4" rx="1" fill="none" stroke="#134e4a" stroke-width="1.1"/>
+          <line x1="19.1" y1="15.6" x2="20.9" y2="15.6" stroke="#134e4a" stroke-width="1.1"/>
+          <path d="M9 34c1.5-6 5.6-9.2 11-9.2s9.5 3.2 11 9.2" fill="#ccfbf1"/>
+          <circle cx="32.5" cy="8.5" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.4"/>
+          <path d="M30 8.6l1.7 1.7 3.3-3.4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+    // player (林澄)
+    return `
+      <svg class="wx-avatar-svg" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" data-testid="wx-avatar-player">
+        <rect width="40" height="40" rx="6" fill="#2563eb"/>
+        <circle cx="20" cy="15.2" r="6.3" fill="#fef3c7"/>
+        <path d="M13.5 14c.8-4.8 12.2-5 13 0-1.6-2-4.2-2.8-6.5-2.8s-4.9.8-6.5 2.8z" fill="#1e3a8a"/>
+        <path d="M9 34c1.5-6 5.6-9.2 11-9.2s9.5 3.2 11 9.2" fill="#dbeafe"/>
+        <path d="M16.5 25l3.5 3.2 3.5-3.2" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+  }
+
+  function renderTopBar() {
+    if (state.screen === 'intro' || isChatScreen(state.screen)) {
+      return '';
+    }
+    const progress = engine.getCurrentStepProgress(state);
+    const variant = data.variants[state.variantId];
+    const pct = Math.round((progress.current / progress.total) * 100);
+
+    return `
+      <header class="top-bar" data-testid="top-bar">
+        <div class="top-bar-row">
+          <div class="top-bar-title">
+            <span>${esc(data.app.title)}</span>
+            <span class="pill ${state.variantId === 'fake_fee' ? 'pill-warn' : 'pill-brand'}" data-testid="active-variant-badge">
+              ${esc(variant.shortLabel)} · ${esc(variant.badgeText)}
+            </span>
+          </div>
+          <button type="button" class="ghost-btn" data-action="go_home" data-testid="btn-home-top">首页</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span data-testid="progress-label">${esc(progress.label)}</span>
+            <span>第 1 关</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${progress.current}" aria-valuemin="0" aria-valuemax="${progress.total}">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderChatTopHeader(sessionConfig) {
+    const progress = engine.getCurrentStepProgress(state);
+    const variant = data.variants[state.variantId];
+    const pct = Math.round((progress.current / progress.total) * 100);
+
+    return `
+      <header class="wx-top-shell" data-testid="top-bar">
+        <div class="wx-sim-strip">
+          <div class="wx-sim-strip-left">
+            <span class="wx-sim-badge" data-testid="sim-badge">反诈模拟</span>
+            <span class="pill ${state.variantId === 'fake_fee' ? 'pill-warn' : 'pill-brand'}" data-testid="active-variant-badge">
+              ${esc(variant.shortLabel)} · ${esc(variant.badgeText)}
+            </span>
+          </div>
+          <button type="button" class="ghost-btn wx-home-btn" data-action="go_home" data-testid="btn-home-top">首页</button>
+        </div>
+
+        <div class="wx-session-bar is-${esc(sessionConfig.role)}" data-testid="wx-session-header" data-session-role="${esc(sessionConfig.role)}">
+          <div class="wx-session-main">
+            <div class="wx-session-title-row">
+              <h1 class="wx-session-name">${esc(sessionConfig.name)}</h1>
+              <span class="wx-session-tag is-${esc(sessionConfig.role)}" data-testid="wx-session-tag">${esc(sessionConfig.sessionTag)}</span>
+            </div>
+            <p class="wx-session-sub">${esc(sessionConfig.statusNote)}</p>
+          </div>
+          <div class="wx-session-step" data-testid="progress-label">${esc(progress.label)}</div>
+        </div>
+
+        <div class="wx-progress-track" role="progressbar" aria-valuenow="${progress.current}" aria-valuemin="0" aria-valuemax="${progress.total}">
+          <div class="wx-progress-fill" style="width: ${pct}%"></div>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderIntro() {
+    const completedCount =
+      (state.completedVariants.fake_fee ? 1 : 0) +
+      (state.completedVariants.real_fee ? 1 : 0);
+
+    const variantKeys = ['fake_fee', 'real_fee'];
+    const variantCardsHtml = variantKeys
+      .map(function (key) {
+        const v = data.variants[key];
+        const selected = state.variantId === key;
+        const done = state.completedVariants[key];
+        return `
+          <button
+            type="button"
+            class="variant-card ${selected ? 'is-selected' : ''}"
+            data-select-variant="${esc(key)}"
+            data-testid="select-variant-${esc(key)}"
+            aria-pressed="${selected ? 'true' : 'false'}"
+          >
+            <div class="variant-card-head">
+              <span class="variant-card-title">${esc(v.name)}</span>
+              <span class="pill ${done ? 'pill-success' : selected ? 'pill-brand' : 'pill-neutral'}">
+                ${done ? '已通关' : selected ? '已选择' : v.badgeText}
+              </span>
+            </div>
+            <p class="variant-card-desc">${esc(v.introHint)}</p>
+          </button>
+        `;
+      })
+      .join('');
+
+    const goalsHtml = data.level.learningGoals
+      .map(function (g) {
+        return `<li>${esc(g)}</li>`;
+      })
+      .join('');
+
+    return `
+      <main class="screen-body" data-screen="intro" data-testid="screen-intro">
+        <section class="card hero-card">
+          <div class="hero-kicker">${esc(data.level.badge)} · ${esc(data.app.version)}</div>
+          <h1 class="hero-title">${esc(data.app.title)}</h1>
+          <p class="hero-subtitle">${esc(data.app.subtitle)}</p>
+          <div class="level-box">
+            <div class="level-box-label">当前演练关卡</div>
+            <h2 class="level-box-title">${esc(data.level.title)}</h2>
+            <div class="level-meta-row">
+              <span>⏱ ${esc(data.level.estimatedMinutes)}</span>
+              <span>🧭 ${data.level.decisionCount} 个关键决策点</span>
+              <span>🎭 2 种独立虚构情形</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="top-bar-row">
+            <h2 class="section-title" style="margin:0;">选择本次试玩的虚构情形</h2>
+            <span class="pill ${completedCount === 2 ? 'pill-success' : 'pill-neutral'}" data-testid="session-progress">
+              本轮已通关 ${completedCount}/2
+            </span>
+          </div>
+          <p class="small-note" style="margin-top:4px;">
+            两种情形开局收到同一条催款消息，但经学院指定渠道核实后的事实不同，建议两种都体验。
+          </p>
+          <div class="variant-list">
+            ${variantCardsHtml}
+          </div>
+        </section>
+
+        <section class="card">
+          <button
+            type="button"
+            class="btn btn-primary btn-center"
+            data-action="start_run"
+            data-testid="btn-start-run"
+          >
+            开始情景训练（${esc(data.variants[state.variantId].shortLabel)}）
+          </button>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">本关核心训练点</h3>
+          <ol class="goal-list">${goalsHtml}</ol>
+        </section>
+
+        <section class="disclaimer-box" data-testid="fictional-disclaimer">
+          <strong>虚构演练声明：</strong>${esc(data.app.disclaimerShort)}
+          ${esc(data.app.disclaimerDetail)}
+        </section>
+      </main>
+    `;
+  }
+
+  function renderWxMessages(messages, otherRole) {
+    let lastTime = null;
+    return messages
+      .map(function (msg) {
+        const showTime = msg.time && msg.time !== lastTime;
+        lastTime = msg.time;
+        const timeHtml = showTime
+          ? `<div class="wx-time-pill"><span>${esc(msg.time)}</span></div>`
+          : '';
+
+        if (msg.type === 'payment_card') {
+          return `
+            ${timeHtml}
+            <div class="wx-msg-row is-other" data-testid="wx-msg-row">
+              <div class="wx-avatar-wrap">${renderAvatarSvg(otherRole)}</div>
+              <div class="wx-card-bubble" data-testid="mock-payment-card">
+                <div class="wx-card-tag">虚构模拟卡片 · 无真实收款链接或收款码</div>
+                <div class="wx-card-title">${esc(msg.cardTitle)}</div>
+                <div class="wx-card-amount">${esc(msg.cardAmount)}</div>
+                <div class="wx-card-meta">${esc(msg.cardMeta)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (msg.sender === 'me') {
+          return `
+            ${timeHtml}
+            <div class="wx-msg-row is-me" data-testid="wx-msg-row">
+              <div class="wx-bubble is-me" data-testid="wx-bubble-me">${esc(msg.text)}</div>
+              <div class="wx-avatar-wrap">${renderAvatarSvg('player')}</div>
+            </div>
+          `;
+        }
+
+        return `
+          ${timeHtml}
+          <div class="wx-msg-row is-other" data-testid="wx-msg-row">
+            <div class="wx-avatar-wrap">${renderAvatarSvg(otherRole)}</div>
+            <div class="wx-bubble is-other" data-testid="wx-bubble-other">${esc(msg.text)}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderDp1() {
+    const node = data.nodes.dp1;
+    const messages = node.initialMessages.slice();
+    if (state.askedSameChannel) {
+      messages.push(node.sameChannelFollowUp.playerMessage);
+      node.sameChannelFollowUp.replyMessages.forEach(function (m) {
+        messages.push(m);
+      });
+    }
+
+    const messagesHtml = renderWxMessages(messages, 'advisor');
+    const cluesHtml = node.clues
+      .map(function (c) {
+        return `<li>${esc(c)}</li>`;
+      })
+      .join('');
+
+    const followUpWarningHtml = state.askedSameChannel
+      ? `
+        <div class="alert alert-warn wx-infeed-alert" role="status" data-testid="same-channel-warning">
+          <div class="alert-title">⚠️ ${esc(node.sameChannelFollowUp.warningTitle)}</div>
+          <div>${esc(node.sameChannelFollowUp.warningBody)}</div>
+        </div>
+      `
+      : '';
+
+    const optionsHtml = node.options
+      .map(function (opt) {
+        const disabled = opt.id === 'dp1_ask_same_channel' && state.askedSameChannel;
+        const label = disabled ? '已在原聊天追问过（不视为核实成功，请改选其他操作）' : opt.label;
+        return `
+          <button
+            type="button"
+            class="wx-quick-btn"
+            data-choice="${esc(opt.id)}"
+            data-testid="choice-${esc(opt.id)}"
+            ${disabled ? 'disabled' : ''}
+          >
+            <span class="wx-quick-label">${esc(label)}</span>
+            <span class="wx-quick-sub">${esc(opt.sublabel)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    return `
+      ${renderChatTopHeader({
+        role: 'advisor',
+        name: node.chatHeader.name,
+        sessionTag: '新号来信 · 未存备注',
+        statusNote: node.chatHeader.statusNote
+      })}
+      <main class="wx-chat-screen" data-screen="dp1" data-testid="screen-dp1">
+        <section class="wx-chat-feed" aria-label="模拟聊天记录" data-testid="wx-chat-feed">
+          <div class="wx-system-tip">
+            <span>${esc(node.contextTag)} · 非常用联系人会话，请注意核实对方身份</span>
+          </div>
+          ${messagesHtml}
+          ${followUpWarningHtml}
+          <details class="clue-details wx-clue-details">
+            <summary>查看当前消息里的可疑线索（可选）</summary>
+            <ul>${cluesHtml}</ul>
+          </details>
+        </section>
+
+        <section class="wx-quick-dock" aria-label="快捷回复与处理选项" data-testid="wx-quick-reply-dock">
+          <div class="wx-dock-head">
+            <span class="wx-dock-title">决策点 1 · 快捷回复 / 选择处理方式</span>
+            <span class="wx-dock-hint">点选一项继续</span>
+          </div>
+          <div class="wx-quick-list">
+            ${optionsHtml}
+          </div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderDp2() {
+    const node = data.nodes.dp2;
+    const hotlineWarningHtml = state.triedChatHotline
+      ? `
+        <div class="alert alert-warn" role="status" data-testid="same-source-hotline-warning">
+          <div class="alert-title">⚠️ ${esc(node.sameSourceHotlineWarning.title)}</div>
+          <div>${esc(node.sameSourceHotlineWarning.body)}</div>
+        </div>
+      `
+      : '';
+
+    const contactsHtml = node.contacts
+      .map(function (c) {
+        const disabled = c.id === 'dp2_chat_hotline' && state.triedChatHotline;
+        return `
+          <button
+            type="button"
+            class="contact-card"
+            data-choice="${esc(c.id)}"
+            data-testid="choice-${esc(c.id)}"
+            ${disabled ? 'disabled' : ''}
+          >
+            <div class="contact-card-head">
+              <span class="contact-name">${esc(c.name)}</span>
+              <span class="pill ${disabled ? 'pill-warn' : 'pill-neutral'}">${esc(disabled ? '同源无效' : c.tag)}</span>
+            </div>
+            <span class="small-note">${esc(c.detail)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    return `
+      <main class="screen-body" data-screen="dp2" data-testid="screen-dp2">
+        <div>
+          <h1 class="scene-heading">${esc(node.title)}</h1>
+          <p class="scene-context">${esc(node.contextTag)}</p>
+        </div>
+
+        <div class="alert alert-info">
+          <div class="alert-title">已按下暂停键</div>
+          <div>${esc(node.instruction)}</div>
+        </div>
+
+        ${hotlineWarningHtml}
+
+        <section class="card">
+          <h2 class="section-title">决策点 2：选择核实入口</h2>
+          <div class="action-stack">
+            ${contactsHtml}
+          </div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderDp2Counselor() {
+    const chat = data.nodes.dp2.counselorChat;
+    const messagesHtml = renderWxMessages(chat.messages, 'counselor');
+
+    return `
+      ${renderChatTopHeader({
+        role: 'counselor',
+        name: chat.headerName,
+        sessionTag: '已存联系人 · 辅导员',
+        statusNote: chat.statusNote
+      })}
+      <main class="wx-chat-screen" data-screen="dp2_counselor" data-testid="screen-dp2-counselor">
+        <section class="wx-chat-feed" aria-label="辅导员聊天记录" data-testid="wx-chat-feed">
+          <div class="wx-system-tip is-trusted">
+            <span>${esc(chat.historyNote)}</span>
+          </div>
+          ${messagesHtml}
+          <div class="alert alert-warn wx-infeed-alert" data-testid="counselor-not-cleared-note">
+            <div class="alert-title">📌 ${esc(chat.takeawayTitle)}</div>
+            <div>${esc(chat.takeawayBody)}</div>
+          </div>
+        </section>
+
+        <section class="wx-quick-dock" aria-label="快捷操作" data-testid="wx-quick-reply-dock">
+          <div class="wx-dock-head">
+            <span class="wx-dock-title">导员已回复（尚未核实收费口径）</span>
+            <span class="wx-dock-hint">进入下一步</span>
+          </div>
+          <div class="wx-quick-list">
+            <button
+              type="button"
+              class="wx-quick-btn wx-quick-btn-center"
+              data-choice="dp2_continue_to_dp3"
+              data-testid="choice-dp2_continue_to_dp3"
+            >
+              <span class="wx-quick-label">继续：决定下一步操作（进入决策点 3）</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderDp3() {
+    const node = data.nodes.dp3;
+    const factsHtml = node.knownFacts
+      .map(function (f) {
+        return `
+          <div class="fact-item ${f.verified ? 'is-verified' : 'is-unverified'}">
+            <span class="fact-badge">${f.verified ? '已确认' : '未确认'}</span>
+            <div>
+              <strong>${esc(f.label)}：</strong>${esc(f.value)}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const optionsHtml = node.options
+      .map(function (opt) {
+        return `
+          <button
+            type="button"
+            class="btn btn-choice"
+            data-choice="${esc(opt.id)}"
+            data-testid="choice-${esc(opt.id)}"
+          >
+            <span>${esc(opt.label)}</span>
+            <span class="btn-sub">${esc(opt.sublabel)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    return `
+      <main class="screen-body" data-screen="dp3" data-testid="screen-dp3">
+        <div>
+          <h1 class="scene-heading">${esc(node.title)}</h1>
+          <p class="scene-context">${esc(node.contextTag)}</p>
+        </div>
+
+        <section class="card">
+          <h2 class="section-title">当前核实状态对照</h2>
+          <div class="fact-list">${factsHtml}</div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">决策点 3：你接下来怎么做？</h2>
+          <div class="action-stack">${optionsHtml}</div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderDp3Official() {
+    const variant = data.variants[state.variantId];
+    const official = variant.officialChannel;
+    const bulletsHtml = official.bullets
+      .map(function (b) {
+        return `<li>${esc(b)}</li>`;
+      })
+      .join('');
+
+    const actionsHtml = variant.officialActions
+      .map(function (act) {
+        return `
+          <button
+            type="button"
+            class="btn btn-choice"
+            data-choice="${esc(act.id)}"
+            data-testid="choice-${esc(act.id)}"
+          >
+            <span>${esc(act.label)}</span>
+            <span class="btn-sub">${esc(act.sublabel)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    return `
+      <main class="screen-body" data-screen="dp3_official" data-testid="screen-dp3-official">
+        <div>
+          <h1 class="scene-heading">学院指定渠道独立核实结果</h1>
+          <p class="scene-context">当前情形：${esc(variant.name)}</p>
+        </div>
+
+        <section class="portal-card" data-testid="official-notice-card">
+          <div class="portal-top">
+            <div class="portal-name">${esc(official.portalName)}</div>
+            <div class="portal-code">${esc(official.noticeCode)} · ${esc(official.publishTime)}</div>
+          </div>
+          <div class="portal-body">
+            <div>
+              <span class="pill ${official.summaryTone === 'stop' ? 'pill-success' : 'pill-brand'}" data-testid="official-summary-tag">
+                ${esc(official.summaryTag)}
+              </span>
+            </div>
+            <h2 class="portal-headline">${esc(official.headline)}</h2>
+            <ul class="portal-bullets">${bulletsHtml}</ul>
+            <div class="alert alert-info">
+              <div class="alert-title">与陌生聊天通知对照</div>
+              <div>${esc(official.comparisonNote)}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">根据官方核实结果，做出最终处置</h2>
+          <div class="action-stack">${actionsHtml}</div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderFormalCheckout() {
+    const flow = data.variants.real_fee.formalFlow;
+    return `
+      <main class="screen-body" data-screen="formal_checkout" data-testid="screen-formal-checkout">
+        <div>
+          <h1 class="scene-heading">按学院确认的正式流程模拟办理</h1>
+          <p class="scene-context">已离开陌生聊天，独立进入校园财务实名缴费入口（虚构模拟）</p>
+        </div>
+
+        <section class="portal-card">
+          <div class="portal-top">
+            <div class="portal-name">${esc(flow.platformName)}</div>
+            <div class="portal-code">核对对公收款抬头、本人学号与官方金额</div>
+          </div>
+          <div class="portal-body">
+            <div class="checkout-table">
+              <div class="checkout-row">
+                <span class="checkout-label">收款单位</span>
+                <span class="checkout-value">${esc(flow.payee)}</span>
+              </div>
+              <div class="checkout-row">
+                <span class="checkout-label">收费项目</span>
+                <span class="checkout-value">${esc(flow.itemName)}</span>
+              </div>
+              <div class="checkout-row">
+                <span class="checkout-label">学生姓名</span>
+                <span class="checkout-value">${esc(flow.studentName)}</span>
+              </div>
+              <div class="checkout-row">
+                <span class="checkout-label">学号</span>
+                <span class="checkout-value">${esc(flow.studentId)}</span>
+              </div>
+              <div class="checkout-row">
+                <span class="checkout-label">官方核实金额</span>
+                <span class="checkout-value checkout-amount">${esc(flow.amount)}</span>
+              </div>
+            </div>
+            <div class="disclaimer-box">
+              <strong>虚构办理提示：</strong>${esc(flow.note)}
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="action-stack">
+            <button
+              type="button"
+              class="btn btn-primary btn-center"
+              data-choice="formal_checkout_confirm"
+              data-testid="choice-formal_checkout_confirm"
+            >
+              确认核对无误，完成正式流程模拟办理（¥65.00）
+            </button>
+            <button
+              type="button"
+              class="btn btn-neutral btn-center"
+              data-choice="formal_checkout_back"
+              data-testid="choice-formal_checkout_back"
+            >
+              返回查看学院公告
+            </button>
+          </div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderDebrief() {
+    const vm = engine.getDebriefViewModel(state, data);
+    if (!vm) {
+      return '';
+    }
+    const heroClass =
+      vm.status === 'success' ? 'is-success' : vm.status === 'warn' ? 'is-warn' : 'is-fail';
+    const badgeClass =
+      vm.status === 'success' ? 'pill-success' : vm.status === 'warn' ? 'pill-warn' : 'pill-danger';
+
+    const receiptNoteHtml = state.formalReceiptIssued
+      ? `
+        <div class="alert alert-success" data-testid="formal-receipt-box">
+          <div class="alert-title">虚构电子回执已生成（无真实扣款）</div>
+          <div>回执号：${esc(data.variants.real_fee.formalFlow.receiptNo)} · 金额：${esc(data.variants.real_fee.formalFlow.amount)} · 收款方：${esc(data.variants.real_fee.formalFlow.payee)}</div>
+        </div>
+      `
+      : '';
+
+    const extraSameChannelHtml = vm.extraSameChannelNote
+      ? `
+        <div class="alert alert-warn" data-testid="debrief-same-channel-note">
+          <div class="alert-title">补充提醒：同渠道追问不算核实</div>
+          <div>${esc(vm.extraSameChannelNote)}</div>
+        </div>
+      `
+      : '';
+
+    const traceHtml = vm.history
+      .map(function (entry, idx) {
+        return `
+          <article class="trace-item tone-${esc(entry.tone)}" data-testid="trace-item-${idx}">
+            <div class="trace-node">${esc(entry.nodeTitle)}</div>
+            <div class="trace-line"><strong>你的选择：</strong>${esc(entry.choiceLabel)}</div>
+            <div class="trace-line"><strong>当时依据：</strong>${esc(entry.basis)}</div>
+            <div class="trace-line"><strong>实际后果：</strong>${esc(entry.consequence)}</div>
+          </article>
+        `;
+      })
+      .join('');
+
+    const rewindHtml = vm.rewindTargets
+      .map(function (target) {
+        const showRecommended = vm.status !== 'success' && target.recommended;
+        return `
+          <button
+            type="button"
+            class="btn ${showRecommended ? 'btn-soft-primary' : 'btn-neutral'}"
+            data-rewind="${esc(target.nodeId)}"
+            data-testid="rewind-${esc(target.nodeId)}"
+          >
+            <span>${esc(target.label)}${showRecommended ? '（推荐从这里改选）' : ''}</span>
+            <span class="btn-sub">${esc(target.fullTitle)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    return `
+      <main class="screen-body" data-screen="debrief" data-outcome="${esc(vm.outcomeId)}" data-testid="screen-debrief">
+        <section class="debrief-hero ${heroClass}">
+          <span class="pill ${badgeClass}" data-testid="debrief-badge">${esc(vm.badge)}</span>
+          <h1 class="debrief-title" data-testid="debrief-title">${esc(vm.title)}</h1>
+          <p class="muted-text">${esc(vm.summary)}</p>
+          <div class="debrief-highlight" data-testid="debrief-consequence">
+            后果小结：${esc(vm.consequenceHighlight)}
+          </div>
+        </section>
+
+        ${receiptNoteHtml}
+        ${extraSameChannelHtml}
+
+        <section class="card">
+          <h2 class="section-title">为什么会这样？</h2>
+          <p class="muted-text" data-testid="debrief-explanation">${esc(vm.explanation)}</p>
+          <div class="alert alert-info" style="margin-top:10px;">
+            <div class="alert-title">关键行动口诀</div>
+            <div>${esc(vm.lesson)}</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">复盘轨迹：你的选择、依据与后果</h2>
+          <div class="trace-list" data-testid="debrief-trace-list">
+            ${traceHtml}
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">返回关键节点重选</h2>
+          <div class="rewind-grid">
+            ${rewindHtml}
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="top-bar-row" style="margin-bottom:8px;">
+            <h2 class="section-title" style="margin:0;">切换虚构情形继续体验</h2>
+            <span class="pill ${vm.completedCount === 2 ? 'pill-success' : 'pill-neutral'}" data-testid="debrief-completed-count">
+              已通关 ${vm.completedCount}/2 情形
+            </span>
+          </div>
+          <div class="action-stack">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-switch-replay="${esc(vm.otherVariant.id)}"
+              data-testid="btn-switch-replay-${esc(vm.otherVariant.id)}"
+            >
+              <span>切换到「${esc(vm.otherVariant.name)}」重玩</span>
+              <span class="btn-sub">${esc(vm.otherVariant.tagline)}</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-neutral btn-center"
+              data-action="go_home"
+              data-testid="btn-back-home"
+            >
+              返回首页
+            </button>
+          </div>
+        </section>
+
+        <div class="footer-note">
+          虚构教学模拟 · 不指称任何学校真实收费 · 无数据收集
+        </div>
+      </main>
+    `;
+  }
+
+  function render() {
+    let bodyHtml = '';
+    if (state.screen === 'intro') bodyHtml = renderIntro();
+    else if (state.screen === 'dp1') bodyHtml = renderDp1();
+    else if (state.screen === 'dp2') bodyHtml = renderDp2();
+    else if (state.screen === 'dp2_counselor') bodyHtml = renderDp2Counselor();
+    else if (state.screen === 'dp3') bodyHtml = renderDp3();
+    else if (state.screen === 'dp3_official') bodyHtml = renderDp3Official();
+    else if (state.screen === 'formal_checkout') bodyHtml = renderFormalCheckout();
+    else if (state.screen === 'debrief') bodyHtml = renderDebrief();
+
+    rootEl.classList.toggle('is-chat-mode', isChatScreen(state.screen));
+    rootEl.innerHTML = renderTopBar() + bodyHtml;
+  }
+
+  rootEl.addEventListener('click', function (event) {
+    const btn = event.target.closest('button');
+    if (!btn || btn.disabled) {
+      return;
+    }
+
+    const selectVariant = btn.getAttribute('data-select-variant');
+    if (selectVariant) {
+      state = engine.selectVariant(state, selectVariant);
+      render();
+      return;
+    }
+
+    const action = btn.getAttribute('data-action');
+    if (action === 'start_run') {
+      state = engine.startRun(state, state.variantId);
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (action === 'go_home') {
+      state = engine.goHome(state);
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const switchReplay = btn.getAttribute('data-switch-replay');
+    if (switchReplay) {
+      state = engine.startRun(state, switchReplay);
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const rewindNode = btn.getAttribute('data-rewind');
+    if (rewindNode) {
+      state = engine.rewindToNode(state, rewindNode);
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const choiceId = btn.getAttribute('data-choice');
+    if (choiceId) {
+      const prevScreen = state.screen;
+      state = engine.dispatchAction(state, choiceId, data);
+      render();
+      if (state.screen !== prevScreen) {
+        window.scrollTo(0, 0);
+      }
+    }
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
